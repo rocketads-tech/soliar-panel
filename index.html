@@ -20,10 +20,11 @@
   <body class="bg-white font-sans text-ink antialiased">
     <header id="top" data-header class="fixed inset-x-0 top-0 z-50">
       <div
-        class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[76px]"
+        class="relative z-10 mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[76px]"
       >
         <a href="#top" class="shrink-0" aria-label="Энергия рядом — на главную">
-          <img src="images/logo-white.png" alt="Энергия рядом" width="165" height="54" class="h-11 w-auto lg:h-12" />
+          <img src="images/logo-white.png" data-logo-light alt="Энергия рядом" width="165" height="54" class="h-11 w-auto lg:h-12" />
+          <img src="images/logo.png" data-logo-dark alt="Энергия рядом" width="165" height="54" class="hidden h-11 w-auto lg:h-12" />
         </a>
 
         <nav class="header-nav hidden lg:block" aria-label="Основная навигация">
@@ -88,39 +89,38 @@
           </svg>
         </button>
       </div>
-
-      <div
-        id="mobile-menu"
-        data-mobile-menu
-        class="absolute inset-x-0 top-full border-t border-mint-line bg-white lg:hidden"
-      >
-        <nav aria-label="Мобильная навигация" class="mx-auto max-w-[1200px] px-4 py-4 sm:px-6">
-          <ul class="flex flex-col gap-1 text-[15px] font-medium">
-            <li>
-              <a href="#about" data-nav-link data-active aria-current="page" class="block rounded-xl px-4 py-2.5">О компании</a>
-            </li>
-            <li>
-              <a href="#services" data-nav-link class="block rounded-xl px-4 py-2.5">Услуги</a>
-            </li>
-            <li>
-              <a href="#solutions" data-nav-link class="block rounded-xl px-4 py-2.5">Решения</a>
-            </li>
-            <li>
-              <a href="#contacts" data-nav-link class="block rounded-xl px-4 py-2.5">Контакты</a>
-            </li>
-          </ul>
-          <a
-            href="tel:+79901234567"
-            class="mt-3 flex items-center justify-between rounded-xl bg-brand-500 px-4 py-3 text-white transition hover:bg-brand-600"
-          >
-            <span class="text-xs font-medium text-white/80">Заказать звонок</span>
-            <span class="text-base font-bold">+7 990 123-45-67</span>
-          </a>
-        </nav>
-      </div>
     </header>
 
-    <div data-menu-backdrop class="fixed inset-0 z-40 bg-black/50" aria-hidden="true"></div>
+    <div id="mobile-menu" data-mobile-menu class="fixed inset-0 z-40 bg-white lg:hidden">
+      <nav
+        aria-label="Мобильная навигация"
+        class="flex h-full flex-col justify-center px-6 pb-16 pt-20 sm:px-10"
+      >
+        <ul class="flex flex-col gap-2 text-2xl font-semibold sm:text-3xl">
+          <li>
+            <a href="#about" data-nav-link data-active aria-current="page" class="block rounded-xl px-2 py-2.5">О компании</a>
+          </li>
+          <li>
+            <a href="#services" data-nav-link class="block rounded-xl px-2 py-2.5">Услуги</a>
+          </li>
+          <li>
+            <a href="#solutions" data-nav-link class="block rounded-xl px-2 py-2.5">Решения</a>
+          </li>
+          <li>
+            <a href="#contacts" data-nav-link class="block rounded-xl px-2 py-2.5">Контакты</a>
+          </li>
+        </ul>
+        <a
+          href="tel:+79901234567"
+          class="mt-10 flex items-center justify-between rounded-full bg-brand-500 px-6 py-4 text-white transition hover:bg-brand-600"
+        >
+          <span class="text-sm font-medium text-white/80">Заказать звонок</span>
+          <span class="text-lg font-bold">+7 990 123-45-67</span>
+        </a>
+      </nav>
+    </div>
+
+    <div data-menu-backdrop class="fixed inset-0 z-30 bg-black/50" aria-hidden="true"></div>
 
     <div id="smooth-wrapper">
       <div id="smooth-content">

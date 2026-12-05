@@ -81,7 +81,8 @@
 }
 
 [data-header][data-scrolled] .header-nav a:hover {
-  color: var(--color-brand-600);
+  color: var(--color-ink);
+  background-color: var(--color-mint-soft);
   border-color: var(--color-mint-line);
 }
 
@@ -89,6 +90,29 @@
   background-color: var(--color-brand-500);
   border-color: var(--color-brand-500);
   color: #ffffff;
+}
+
+[data-header][data-menu-open] {
+  background-color: #ffffff;
+  box-shadow: 0 1px 0 rgb(16 24 40 / 0.08);
+}
+
+[data-header][data-menu-open] .header-nav a,
+[data-header][data-menu-open] a[href^="tel:"],
+[data-header][data-menu-open] button {
+  color: var(--color-ink);
+}
+
+[data-header][data-menu-open] button:hover {
+  background-color: rgb(29 41 57 / 0.06);
+}
+
+[data-header][data-menu-open] [data-logo-light] {
+  display: none;
+}
+
+[data-header][data-menu-open] [data-logo-dark] {
+  display: block;
 }
 
 [data-mobile-menu] {
@@ -146,7 +170,7 @@
 }
 
 [data-nav-link]:hover {
-  color: var(--color-brand-400);
+  color: #ffffff;
   border-color: rgb(255 255 255 / 0.4);
 }
 
@@ -154,6 +178,23 @@
   background-color: #ffffff;
   border-color: #ffffff;
   color: var(--color-ink);
+  font-weight: 600;
+}
+
+[data-mobile-menu] [data-nav-link] {
+  color: var(--color-ink);
+}
+
+[data-mobile-menu] [data-nav-link]:hover {
+  color: var(--color-ink);
+  background-color: var(--color-mint-soft);
+  border-color: transparent;
+}
+
+[data-mobile-menu] [data-nav-link][data-active] {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  color: #ffffff;
   font-weight: 600;
 }
 

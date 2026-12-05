@@ -154,6 +154,7 @@ if (!prefersReducedMotion) {
 }
 
 const burger = document.querySelector('[data-burger]');
+const siteHeader = document.querySelector('[data-header]');
 const menu = document.querySelector('#mobile-menu');
 const backdrop = document.querySelector('[data-menu-backdrop]');
 const iconOpen = burger.querySelector('[data-icon-open]');
@@ -162,6 +163,7 @@ const iconClose = burger.querySelector('[data-icon-close]');
 const setMenu = (open) => {
   menu.toggleAttribute('data-open', open);
   backdrop.toggleAttribute('data-open', open);
+  siteHeader.toggleAttribute('data-menu-open', open);
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   iconOpen.classList.toggle('hidden', open);
@@ -178,7 +180,6 @@ menu.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
 });
 
-const siteHeader = document.querySelector('[data-header]');
 let lastKnownScrollY = window.scrollY;
 
 const onHeaderScroll = () => {
