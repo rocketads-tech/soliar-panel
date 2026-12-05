@@ -153,10 +153,29 @@
     visibility 0s;
 }
 
+[data-callback-modal] {
+  visibility: hidden;
+}
+
+[data-callback-modal][data-open] {
+  visibility: visible;
+  opacity: 1;
+}
+
+[data-callback-panel] {
+  transform: translateY(14px) scale(0.97);
+}
+
+[data-callback-modal][data-open] [data-callback-panel] {
+  transform: translateY(0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-mobile-menu],
   [data-menu-backdrop],
-  [data-header] {
+  [data-header],
+  [data-callback-modal],
+  [data-callback-panel] {
     transition: none;
   }
 }

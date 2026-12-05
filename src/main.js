@@ -180,6 +180,60 @@ menu.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
 });
 
+const callbackModal = document.querySelector('[data-callback-modal]');
+const callbackForm = document.querySelector('[data-callback-form]');
+const callbackSuccess = document.querySelector('[data-callback-success]');
+let lastFocused = null;
+
+const openCallback = () => {
+  lastFocused = document.activeElement;
+  setMenu(false);
+  callbackModal.toggleAttribute('data-open', true);
+  callbackModal.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('overflow-hidden');
+  if (smoother) smoother.paused(true);
+  window.setTimeout(() => callbackForm.querySelector('input')?.focus(), 320);
+};
+
+const closeCallback = () => {
+  callbackModal.removeAttribute('data-open');
+  callbackModal.setAttribute('aria-hidden', 'true');
+  if (!menu.hasAttribute('data-open')) {
+    document.documentElement.classList.remove('overflow-hidden');
+    if (smoother) smoother.paused(false);
+  }
+  if (lastFocused) lastFocused.focus();
+};
+
+document.querySelectorAll('[data-callback-open]').forEach((btn) => {
+  btn.addEventListener('click', openCallback);
+});
+
+callbackModal.querySelector('[data-callback-close]').addEventListener('click', closeCallback);
+callbackModal.querySelector('[data-callback-backdrop]').addEventListener('click', closeCallback);
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && callbackModal.hasAttribute('data-open')) closeCallback();
+});
+
+callbackForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const required = [...callbackForm.querySelectorAll('[required]')];
+  const invalid = required.filter((field) => !field.value.trim());
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+  callbackForm.reset();
+  callbackForm.querySelectorAll('input, button').forEach((el) => (el.disabled = true));
+  callbackSuccess.classList.remove('hidden');
+  window.setTimeout(() => {
+    callbackForm.querySelectorAll('input, button').forEach((el) => (el.disabled = false));
+    callbackSuccess.classList.add('hidden');
+    closeCallback();
+  }, 3000);
+});
+
 let lastKnownScrollY = window.scrollY;
 
 const onHeaderScroll = () => {

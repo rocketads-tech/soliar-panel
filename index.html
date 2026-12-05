@@ -110,17 +110,88 @@
             <a href="#contacts" data-nav-link class="block rounded-xl px-2 py-2.5">Контакты</a>
           </li>
         </ul>
-        <a
-          href="tel:+79901234567"
-          class="mt-10 flex items-center justify-between rounded-full bg-brand-500 px-6 py-4 text-white transition hover:bg-brand-600"
-        >
-          <span class="text-sm font-medium text-white/80">Заказать звонок</span>
-          <span class="text-lg font-bold">+7 990 123-45-67</span>
-        </a>
+        <div class="mt-10 flex flex-col gap-4">
+          <button
+            type="button"
+            data-callback-open
+            class="w-full rounded-full bg-brand-500 px-6 py-4 text-lg font-semibold text-white shadow-pill shadow-brand-800/30 transition hover:bg-brand-600"
+          >
+            Заказать звонок
+          </button>
+          <a
+            href="tel:+79901234567"
+            class="text-center text-xl font-bold tracking-wide text-ink transition hover:text-brand-600"
+          >
+            +7 990 123-45-67
+          </a>
+        </div>
       </nav>
     </div>
 
     <div data-menu-backdrop class="fixed inset-0 z-30 bg-black/50" aria-hidden="true"></div>
+
+    <div
+      id="callback-modal"
+      data-callback-modal
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible transition duration-300"
+      aria-hidden="true"
+    >
+      <div class="absolute inset-0 bg-night/70" data-callback-backdrop></div>
+      <div
+        data-callback-panel
+        class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition duration-300 sm:p-8"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="callback-title"
+      >
+        <button
+          type="button"
+          data-callback-close
+          aria-label="Закрыть окно"
+          class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-mint-soft hover:text-ink"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">Заявка</p>
+        <h2 id="callback-title" class="mt-3 text-2xl font-bold tracking-tight text-heading">Заказать звонок</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Оставьте имя и телефон — перезвоним в течение рабочего дня.</p>
+        <form data-callback-form novalidate class="mt-6">
+          <label class="block">
+            <span class="text-sm font-semibold text-heading">Имя</span>
+            <input
+              type="text"
+              name="name"
+              required
+              autocomplete="name"
+              placeholder="Как к вам обращаться"
+              class="mt-2 h-12 w-full rounded-lg border border-slate-300 px-4 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-500"
+            />
+          </label>
+          <label class="mt-4 block">
+            <span class="text-sm font-semibold text-heading">Телефон</span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              autocomplete="tel"
+              placeholder="+7 ___ ___-__-__"
+              class="mt-2 h-12 w-full rounded-lg border border-slate-300 px-4 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-500"
+            />
+          </label>
+          <button
+            type="submit"
+            class="mt-6 w-full cursor-pointer rounded-full bg-brand-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-brand-800/30 transition hover:bg-brand-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Перезвоните мне
+          </button>
+          <p data-callback-success class="mt-4 hidden text-center text-sm font-medium text-brand-600">
+            Заявка отправлена — перезвоним вам в рабочее время.
+          </p>
+        </form>
+      </div>
+    </div>
 
     <div id="smooth-wrapper">
       <div id="smooth-content">
