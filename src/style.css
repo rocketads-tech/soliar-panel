@@ -1,31 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Arial, sans-serif;
 
-  --color-brand-400: #2fb89b;
-  --color-brand-500: #12997f;
-  --color-brand-600: #0d8570;
-  --color-brand-700: #0a6b5b;
-  --color-brand-800: #075245;
+  --color-brand-400: #6cc25e;
+  --color-brand-500: #4aaa3c;
+  --color-brand-600: #409634;
+  --color-brand-700: #357e2b;
+  --color-brand-800: #2a651f;
 
-  --color-accent-400: #f5cb2e;
-  --color-accent-500: #f2c21b;
-  --color-accent-600: #dfaf10;
+  --color-accent-400: #f28d4e;
+  --color-accent-500: #ed711f;
+  --color-accent-600: #d4621a;
 
-  --color-ink: #0c1f1a;
+  --color-ink: #1d2939;
 
   --color-heading: #1d2939;
   --color-muted: #667085;
-  --color-leaf: #85ab0f;
-  --color-honey: #f6b62b;
-  --color-jade: #2f9e63;
-  --color-cream: #faf6f0;
-  --color-mint: #2ba07a;
   --color-mint-soft: #f2f8f2;
   --color-mint-line: #cbe5d3;
   --color-night: #1e293b;
+  --color-night-deep: #16233c;
 }
 
 @utility shadow-pill {
@@ -39,24 +35,26 @@
   touch-action: pan-y;
 }
 
-[data-testimonial-dot] {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background-color: #d0d5dd;
-  transition: background-color 0.2s ease;
+[data-hero-wheel-dot] {
+  animation: hero-wheel 1.8s ease-in-out infinite;
 }
 
-[data-testimonial-dot][data-active] {
-  background-color: #1d2939;
+@keyframes hero-wheel {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(9px);
+    opacity: 0.35;
+  }
 }
 
-[data-testimonial-quote] {
-  transition: opacity 0.2s ease;
-}
-
-[data-testimonial-quote][data-hidden] {
-  opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-wheel-dot] {
+    animation: none;
+  }
 }
 
 [data-header] {
@@ -108,38 +106,33 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-mobile-menu],
-  [data-menu-backdrop] {
-    transition: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  [data-menu-backdrop],
   [data-header] {
     transition: none;
   }
 }
 
 [data-nav-link] {
-  color: #ffffff;
+  color: var(--color-ink);
   transition:
     color 0.25s ease,
     background-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.25s ease;
 }
 
 [data-nav-link]:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-brand-600);
+  border-color: var(--color-mint-line);
 }
 
 [data-nav-link][data-active] {
-  background-color: #0d8570;
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  color: #ffffff;
   font-weight: 600;
-  box-shadow:
-    0 4px 0 -1px rgba(7, 82, 69, 0.6),
-    0 2px 4px -2px rgba(7, 82, 69, 0.6);
 }
 
 section[id],
 footer[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 96px;
 }
