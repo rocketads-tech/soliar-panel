@@ -211,9 +211,9 @@
 }
 
 [data-mobile-menu] [data-nav-link][data-active] {
-  background-color: var(--color-brand-500);
-  border-color: var(--color-brand-500);
-  color: #ffffff;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-brand-600);
   font-weight: 600;
 }
 
