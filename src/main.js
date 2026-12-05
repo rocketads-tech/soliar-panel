@@ -183,6 +183,11 @@ let lastKnownScrollY = window.scrollY;
 
 const onHeaderScroll = () => {
   const y = window.scrollY;
+  if (y > 40) {
+    siteHeader.setAttribute('data-scrolled', '');
+  } else {
+    siteHeader.removeAttribute('data-scrolled');
+  }
   const delta = y - lastKnownScrollY;
   if (Math.abs(delta) < 4) return;
   if (delta > 0 && y > 240) {
