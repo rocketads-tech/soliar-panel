@@ -221,3 +221,46 @@ section[id],
 footer[id] {
   scroll-margin-top: 88px;
 }
+
+.partners-track {
+  animation: partners-marquee 40s linear infinite;
+}
+
+.partners-track:hover {
+  animation-play-state: paused;
+}
+
+.partners-cell {
+  position: relative;
+  display: flex;
+  height: 44px;
+  width: 260px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.partners-cell::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background-color: rgb(29 41 57 / 0.12);
+}
+
+@keyframes partners-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+  }
+}
