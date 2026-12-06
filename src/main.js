@@ -147,7 +147,7 @@ if (!prefersReducedMotion) {
       scrollTrigger: {
         trigger: group,
         start: 'top 88%',
-        toggleActions: 'restart reverse restart reverse',
+        toggleActions: 'play none none none',
       },
     });
   });
