@@ -165,11 +165,14 @@ let scrollLockCount = 0;
 const applyScrollbarLock = (lock) => {
   scrollLockCount = Math.max(0, scrollLockCount + (lock ? 1 : -1));
   const locked = scrollLockCount > 0;
-  document.documentElement.classList.toggle('overflow-hidden', locked);
-  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
   if (locked) {
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add('overflow-hidden');
+    document.documentElement.style.setProperty('--scrollbar-width', `${Math.max(0, scrollbarWidth)}px`);
     document.documentElement.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : '';
   } else {
+    document.documentElement.classList.remove('overflow-hidden');
+    document.documentElement.style.setProperty('--scrollbar-width', '0px');
     document.documentElement.style.paddingRight = '';
   }
 };
