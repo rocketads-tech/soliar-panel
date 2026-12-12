@@ -162,18 +162,29 @@ const iconClose = burger.querySelector('[data-icon-close]');
 
 let scrollLockCount = 0;
 
+const scrollbarTargets = () => {
+  const targets = [siteHeader, callbackModal, serviceModal];
+  targets.push(smoother ? document.querySelector('#smooth-wrapper') : document.documentElement);
+  return targets.filter(Boolean);
+};
+
 const applyScrollbarLock = (lock) => {
   scrollLockCount = Math.max(0, scrollLockCount + (lock ? 1 : -1));
   const locked = scrollLockCount > 0;
   if (locked) {
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const compensation = scrollbarWidth > 0 ? `${scrollbarWidth}px` : '';
     document.documentElement.classList.add('overflow-hidden');
     document.documentElement.style.setProperty('--scrollbar-width', `${Math.max(0, scrollbarWidth)}px`);
-    document.documentElement.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : '';
+    scrollbarTargets().forEach((el) => {
+      el.style.paddingRight = compensation;
+    });
   } else {
     document.documentElement.classList.remove('overflow-hidden');
     document.documentElement.style.setProperty('--scrollbar-width', '0px');
-    document.documentElement.style.paddingRight = '';
+    scrollbarTargets().forEach((el) => {
+      el.style.paddingRight = '';
+    });
   }
 };
 
