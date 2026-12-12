@@ -160,7 +160,22 @@ const backdrop = document.querySelector('[data-menu-backdrop]');
 const iconOpen = burger.querySelector('[data-icon-open]');
 const iconClose = burger.querySelector('[data-icon-close]');
 
+let scrollLockCount = 0;
+
+const applyScrollbarLock = (lock) => {
+  scrollLockCount = Math.max(0, scrollLockCount + (lock ? 1 : -1));
+  const locked = scrollLockCount > 0;
+  document.documentElement.classList.toggle('overflow-hidden', locked);
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  if (locked) {
+    document.documentElement.style.paddingRight = scrollbarWidth > 0 ? `${scrollbarWidth}px` : '';
+  } else {
+    document.documentElement.style.paddingRight = '';
+  }
+};
+
 const setMenu = (open) => {
+  const wasOpen = menu.hasAttribute('data-open');
   menu.toggleAttribute('data-open', open);
   backdrop.toggleAttribute('data-open', open);
   siteHeader.toggleAttribute('data-menu-open', open);
@@ -169,7 +184,7 @@ const setMenu = (open) => {
   iconOpen.classList.toggle('hidden', open);
   iconClose.classList.toggle('hidden', !open);
   if (smoother) smoother.paused(open);
-  document.documentElement.classList.toggle('overflow-hidden', open);
+  if (wasOpen !== open) applyScrollbarLock(open);
 };
 
 burger.addEventListener('click', () => setMenu(!menu.hasAttribute('data-open')));
@@ -190,7 +205,7 @@ const openCallback = () => {
   setMenu(false);
   callbackModal.toggleAttribute('data-open', true);
   callbackModal.setAttribute('aria-hidden', 'false');
-  document.documentElement.classList.add('overflow-hidden');
+  applyScrollbarLock(true);
   if (smoother) smoother.paused(true);
   window.setTimeout(() => callbackForm.querySelector('input')?.focus(), 320);
 };
@@ -199,7 +214,7 @@ const closeCallback = () => {
   callbackModal.removeAttribute('data-open');
   callbackModal.setAttribute('aria-hidden', 'true');
   if (!menu.hasAttribute('data-open')) {
-    document.documentElement.classList.remove('overflow-hidden');
+    applyScrollbarLock(false);
     if (smoother) smoother.paused(false);
   }
   if (lastFocused) lastFocused.focus();
@@ -256,7 +271,7 @@ const openService = (key, trigger) => {
   setMenu(false);
   serviceModal.toggleAttribute('data-open', true);
   serviceModal.setAttribute('aria-hidden', 'false');
-  document.documentElement.classList.add('overflow-hidden');
+  applyScrollbarLock(true);
   if (smoother) smoother.paused(true);
   const panel = serviceModal.querySelector('[data-service-panel]');
   if (panel) panel.scrollTop = 0;
@@ -267,7 +282,7 @@ const closeService = () => {
   serviceModal.removeAttribute('data-open');
   serviceModal.setAttribute('aria-hidden', 'true');
   if (!menu.hasAttribute('data-open')) {
-    document.documentElement.classList.remove('overflow-hidden');
+    applyScrollbarLock(false);
     if (smoother) smoother.paused(false);
   }
   if (lastServiceTrigger) lastServiceTrigger.focus();

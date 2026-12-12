@@ -203,11 +203,6 @@
     color 0.3s ease;
 }
 
-.service-card:hover .service-card__more-arrow {
-  transform: translateX(6px);
-  color: var(--color-accent-500);
-}
-
 .service-card__more:hover .service-card__more-arrow {
   transform: translateX(6px);
   color: var(--color-accent-500);
