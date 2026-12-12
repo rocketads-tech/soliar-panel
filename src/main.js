@@ -213,7 +213,10 @@ callbackModal.querySelector('[data-callback-close]').addEventListener('click', c
 callbackModal.querySelector('[data-callback-backdrop]').addEventListener('click', closeCallback);
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && callbackModal.hasAttribute('data-open')) closeCallback();
+  if (event.key === 'Escape') {
+    if (serviceModal && serviceModal.hasAttribute('data-open')) closeService();
+    else if (callbackModal.hasAttribute('data-open')) closeCallback();
+  }
 });
 
 callbackForm.addEventListener('submit', (event) => {
@@ -232,6 +235,58 @@ callbackForm.addEventListener('submit', (event) => {
     callbackSuccess.classList.add('hidden');
     closeCallback();
   }, 3000);
+});
+
+const serviceModal = document.querySelector('[data-service-modal]');
+let activeServiceView = null;
+let lastServiceTrigger = null;
+
+const openService = (key, trigger) => {
+  const view = serviceModal.querySelector(`[data-service-view="${key}"]`);
+  if (!view) return;
+  lastServiceTrigger = trigger || null;
+  lastFocused = document.activeElement;
+  if (activeServiceView) {
+    activeServiceView.setAttribute('data-hidden', '');
+    activeServiceView.setAttribute('aria-hidden', 'true');
+  }
+  activeServiceView = view;
+  view.removeAttribute('data-hidden');
+  view.setAttribute('aria-hidden', 'false');
+  setMenu(false);
+  serviceModal.toggleAttribute('data-open', true);
+  serviceModal.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('overflow-hidden');
+  if (smoother) smoother.paused(true);
+  const panel = serviceModal.querySelector('[data-service-panel]');
+  if (panel) panel.scrollTop = 0;
+  window.setTimeout(() => serviceModal.querySelector('[data-service-close]')?.focus(), 320);
+};
+
+const closeService = () => {
+  serviceModal.removeAttribute('data-open');
+  serviceModal.setAttribute('aria-hidden', 'true');
+  if (!menu.hasAttribute('data-open')) {
+    document.documentElement.classList.remove('overflow-hidden');
+    if (smoother) smoother.paused(false);
+  }
+  if (lastServiceTrigger) lastServiceTrigger.focus();
+  else if (lastFocused) lastFocused.focus();
+};
+
+document.querySelectorAll('[data-service-open]').forEach((btn) => {
+  btn.addEventListener('click', () => openService(btn.getAttribute('data-service-open'), btn));
+});
+
+serviceModal.querySelector('[data-service-close]').addEventListener('click', closeService);
+serviceModal.querySelector('[data-service-backdrop]').addEventListener('click', closeService);
+
+serviceModal.querySelectorAll('[data-service-cta]').forEach((cta) => {
+  cta.addEventListener('click', () => {
+    closeService();
+    window.setTimeout(() => openCallback(), 150);
+    lastServiceTrigger = null;
+  });
 });
 
 let lastKnownScrollY = window.scrollY;

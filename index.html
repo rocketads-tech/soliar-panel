@@ -194,6 +194,228 @@
       </div>
     </div>
 
+    <div id="services-modal" data-service-modal class="service-modal fixed inset-0 z-50 flex items-center justify-center p-4" aria-hidden="true">
+      <div class="service-modal__backdrop absolute inset-0 bg-night/70" data-service-backdrop></div>
+      <div
+        data-service-panel
+        class="service-modal__panel relative max-h-[88svh] w-full max-w-[640px] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-10"
+        role="dialog"
+        aria-modal="true"
+      >
+        <button
+          type="button"
+          data-service-close
+          aria-label="Закрыть описание услуги"
+          class="modal__close-btn absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-mint-soft hover:text-ink"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <section data-service-view="sales" class="service-view" data-hidden aria-hidden="true" aria-labelledby="service-title-sales">
+          <h2 id="service-title-sales" class="service-view__title text-[22px] font-semibold leading-[1.2] text-[#0d233d] sm:text-[28px]">Продажа оборудования</h2>
+          <p class="service-view__lead mt-4 text-base leading-[1.7] text-muted">
+            Поставляем солнечные панели и фотомодули, ветрогенераторы, инверторы, аккумуляторные батареи, контроллеры заряда и комплектующие — от подбора конфигурации до доставки на объект.
+          </p>
+          <ul class="service-view__list mt-5 space-y-3.5 text-[15px] font-medium text-heading">
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Солнечные панели и фотомодули</strong> — монокристаллические и поликристаллические, для дома и бизнеса</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Ветрогенераторы</strong> — горизонтальные и вертикальные, от 3 до 100 кВт</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Инверторы и контроллеры заряда</strong> — гибридные, сетевые и автономные модели</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Аккумуляторные батареи</strong> — литий-ионные и AGM, с рекомендацией по ёмкости</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Комплектующие и крепёж</strong> — кабели, коннекторы, монтажные конструкции</span>
+            </li>
+          </ul>
+          <p class="service-view__outro mt-5 text-[15px] leading-[1.7] text-muted">
+            Работаем только с проверенными производителями: Deye, Solarthon, GROWATT. Подберём конфигурацию под ваш бюджет и поможем с логистикой в любой регион России.
+          </p>
+          <button type="button" data-service-cta class="service-view__cta mt-7 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
+            Обсудить проект
+          </button>
+        </section>
+
+        <section data-service-view="design" class="service-view" data-hidden aria-hidden="true" aria-labelledby="service-title-design">
+          <h2 id="service-title-design" class="service-view__title text-[22px] font-semibold leading-[1.2] text-[#0d233d] sm:text-[28px]">Проектирование</h2>
+          <p class="service-view__lead mt-4 text-base leading-[1.7] text-muted">
+            Проектируем солнечные электростанции и ветроэнергетические установки под задачи объекта: считаем энергопотребление, подбираем оборудование, готовим рабочую документацию.
+          </p>
+          <ul class="service-view__list mt-5 space-y-3.5 text-[15px] font-medium text-heading">
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Энергодиагностика объекта</strong> — анализ потребления и нагрузок</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Подбор оборудования</strong> — расчёт мощности панелей, ветрогенератора и накопителей</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Рабочая документация</strong> — схемы, чертежи, спецификации для монтажа</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Расчёт окупаемости</strong> — экономика проекта и срок возврата вложений</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Согласование</strong> — помощь с подключением к сетям и документами</span>
+            </li>
+          </ul>
+          <p class="service-view__outro mt-5 text-[15px] leading-[1.7] text-muted">
+            Проект учитывает ветровой и снеговой регион, тип кровли и требования сети — станция заработает сразу и без переделок.
+          </p>
+          <button type="button" data-service-cta class="service-view__cta mt-7 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
+            Обсудить проект
+          </button>
+        </section>
+
+        <section data-service-view="install" class="service-view" data-hidden aria-hidden="true" aria-labelledby="service-title-install">
+          <h2 id="service-title-install" class="service-view__title text-[22px] font-semibold leading-[1.2] text-[#0d233d] sm:text-[28px]">Установка и монтаж</h2>
+          <p class="service-view__lead mt-4 text-base leading-[1.7] text-muted">
+            Монтируем солнечные панели и ветрогенераторы на кровлю, фасад или участок, выполняем пусконаладку и ввод станции в эксплуатацию.
+          </p>
+          <ul class="service-view__list mt-5 space-y-3.5 text-[15px] font-medium text-heading">
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Монтаж на любой тип кровли</strong> — скатная, плоская, металлопрофиль, шифер</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Установка ветрогенератора</strong> — фундамент, мачта, растяжки и заземление</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Электромонтаж</strong> — прокладка трасс, сборка щита, подключение инвертора</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Пусконаладка и тестирование</strong> — замеры, настройка режимов, мониторинг</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Обучение и сервис</strong> — инструктаж по системе и гарантийное обслуживание</span>
+            </li>
+          </ul>
+          <p class="service-view__outro mt-5 text-[15px] leading-[1.7] text-muted">
+            Типовой монтаж дома занимает 1–3 дня. Работаем по всей России, выезжаем на объект и сдаём станцию «под ключ».
+          </p>
+          <button type="button" data-service-cta class="service-view__cta mt-7 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
+            Обсудить проект
+          </button>
+        </section>
+
+        <section data-service-view="autonomous" class="service-view" data-hidden aria-hidden="true" aria-labelledby="service-title-autonomous">
+          <h2 id="service-title-autonomous" class="service-view__title text-[22px] font-semibold leading-[1.2] text-[#0d233d] sm:text-[28px]">Автономное электроснабжение</h2>
+          <p class="service-view__lead mt-4 text-base leading-[1.7] text-muted">
+            Создаём комплексные системы автономного и резервного электроснабжения, которые позволяют снизить зависимость от централизованной электросети и обеспечить стабильное питание важных электроприборов. Разрабатываем решения с использованием солнечных панелей, ветрогенераторов, инверторов и аккумуляторных накопителей.
+          </p>
+          <p class="service-view__list-title mt-5 text-[15px] font-bold text-heading">Что входит в наши решения:</p>
+          <ul class="service-view__list mt-3 space-y-3.5 text-[15px] font-medium text-heading">
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Резервное электроснабжение</strong> — обеспечение работы оборудования и бытовых приборов при отключении основной электросети</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Накопление электроэнергии</strong> — использование аккумуляторных батарей для хранения выработанной энергии</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Автономные энергосистемы</strong> — создание комплексных решений для объектов с ограниченным или отсутствующим доступом к электросети</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Интеллектуальное управление энергией</strong> — настройка взаимодействия солнечных панелей, аккумуляторов, инверторов и сети</span>
+            </li>
+            <li class="service-view__item flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
+                <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span><strong>Решения для бизнеса и дома</strong> — подбор конфигурации с учётом потребления и требований конкретного объекта</span>
+            </li>
+          </ul>
+          <p class="service-view__outro mt-5 text-[15px] leading-[1.7] text-muted">
+            Поможем создать систему, которая обеспечит необходимый уровень энергонезависимости, позволит рационально использовать электроэнергию и повысит надёжность электроснабжения.
+          </p>
+          <button type="button" data-service-cta class="service-view__cta mt-7 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600">
+            Обсудить проект
+          </button>
+        </section>
+      </div>
+    </div>
+
     <div id="smooth-wrapper" class="smooth-wrapper">
       <div id="smooth-content" class="smooth-content">
         <main class="page-main">
@@ -526,6 +748,12 @@
                       Подберём и поставим необходимое оборудование и комплектующие для солнечных и ветровых электростанций.
                     </p>
                     <div class="service-card__line mt-5 h-[2px] w-[94px] bg-brand-500 transition-colors duration-300 group-hover:bg-accent-500"></div>
+                    <button type="button" data-service-open="sales" class="service-card__more mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-muted transition-colors duration-300 group-hover:text-heading">
+                      <span class="service-card__more-text">Подробнее</span>
+                      <svg class="service-card__more-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
                   </div>
                 </article>
 
@@ -552,6 +780,12 @@
                       Разработаем проект станции под ваш объект, энергопотребление и бюджет.
                     </p>
                     <div class="service-card__line mt-5 h-[2px] w-[94px] bg-brand-500 transition-colors duration-300 group-hover:bg-accent-500"></div>
+                    <button type="button" data-service-open="design" class="service-card__more mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-muted transition-colors duration-300 group-hover:text-heading">
+                      <span class="service-card__more-text">Подробнее</span>
+                      <svg class="service-card__more-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
                   </div>
                 </article>
 
@@ -579,6 +813,12 @@
                       Монтаж на кровлю или участок, пусконаладка и ввод системы в эксплуатацию.
                     </p>
                     <div class="service-card__line mt-5 h-[2px] w-[94px] bg-brand-500 transition-colors duration-300 group-hover:bg-accent-500"></div>
+                    <button type="button" data-service-open="install" class="service-card__more mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-muted transition-colors duration-300 group-hover:text-heading">
+                      <span class="service-card__more-text">Подробнее</span>
+                      <svg class="service-card__more-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
                   </div>
                 </article>
 
@@ -606,6 +846,12 @@
                       Комплексные решения для полной энергонезависимости дома и бизнеса.
                     </p>
                     <div class="service-card__line mt-5 h-[2px] w-[94px] bg-brand-500 transition-colors duration-300 group-hover:bg-accent-500"></div>
+                    <button type="button" data-service-open="autonomous" class="service-card__more mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-muted transition-colors duration-300 group-hover:text-heading">
+                      <span class="service-card__more-text">Подробнее</span>
+                      <svg class="service-card__more-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
                   </div>
                 </article>
               </div>
