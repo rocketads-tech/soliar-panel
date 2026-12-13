@@ -348,6 +348,10 @@ serviceModal.querySelectorAll('[data-service-cta]').forEach((cta) => {
 projectModal.querySelector('[data-project-close]').addEventListener('click', closeProjectModal);
 projectModal.querySelector('[data-project-backdrop]').addEventListener('click', closeProjectModal);
 
+document.querySelectorAll('[data-project-open]').forEach((btn) => {
+  btn.addEventListener('click', () => openProjectModal());
+});
+
 projectForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const required = [...projectForm.querySelectorAll('[required]')];

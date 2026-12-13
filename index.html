@@ -948,65 +948,63 @@
             </div>
           </section>
 
-          <section id="solutions" class="solutions bg-white py-20 lg:py-28">
+          <section id="solutions" class="solutions bg-[#f7f8fa] py-20 lg:py-28">
             <div class="solutions__inner mx-auto max-w-[1200px] px-4 sm:px-6">
-              <p data-animate="up" class="solutions__eyebrow text-center text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">Решения</p>
+              <p data-animate="up" class="solutions__eyebrow text-center text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">Готовые решения</p>
               <h2 data-animate="up" class="solutions__title mt-5 text-center text-3xl font-bold tracking-tight text-heading sm:text-4xl lg:text-[40px]">
-                Готовые сценарии энергообеспечения
+                Выберите решение для своих задач
               </h2>
-              <p data-animate="up" class="solutions__subtitle mx-auto mt-5 max-w-[640px] text-center text-base leading-[1.7] text-muted">
-                Адаптируем каждое решение под ваш объект, расход энергии и бюджет.
+              <p data-animate="up" class="solutions__subtitle mx-auto mt-5 max-w-[860px] text-center text-[17px] leading-[1.6] text-ink sm:text-lg">
+                От отдельных солнечных панелей и ветрогенераторов до полноценных автономных электростанций. Подберём оборудование и разработаем решение с учётом ваших потребностей
               </p>
 
-              <div class="solutions__row solutions__row--first mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                <div data-animate="left" class="solution">
-                  <p class="solution__number text-sm font-bold uppercase tracking-[0.2em] text-orange-500">01</p>
-                  <h3 class="solution__title mt-4 text-2xl font-bold tracking-tight text-heading lg:text-[28px]">
-                    Ветрогенератор на участке
-                  </h3>
-                  <p class="solution__text mt-5 max-w-[520px] text-base leading-[1.7] text-muted">
-                    Ветровая установка вырабатывает энергию круглосуточно и дополняет солнечные панели
-                    в пасмурную погоду. Подбираем модель под ветровой регион и ваш расход.
-                  </p>
-                  <ul class="solution__list mt-7 space-y-3.5 text-[15px] font-medium text-heading">
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Мощность от 3 до 100 кВт
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Работает в тёмное время суток
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Окупаемость от 4 лет
-                    </li>
-                  </ul>
-                  <a
-                    href="#contacts"
-                    class="solution__button mt-9 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
-                  >
-                    Обсудить проект
-                  </a>
+              <div class="solutions__row solutions__row--first mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-16">
+                <div data-animate="left" class="solution__media relative">
+                  <div class="solution__image-frame overflow-hidden rounded-[24px]">
+                    <img
+                      src="images/ветрогенераторы.png"
+                      alt="Ветрогенератор на участке частного дома"
+                      width="463"
+                      height="620"
+                      loading="lazy"
+                      class="solution__image aspect-[463/620] w-full object-cover"
+                    />
+                  </div>
+                  <div class="solution__badge absolute left-5 top-12 w-[216px] rounded-2xl bg-white p-5 shadow-[0_10px_36px_rgba(16,24,40,0.14)] lg:-left-6 lg:top-[64px]">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="solution__badge-icon text-accent-500">
+                      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <p class="solution__badge-text mt-3 text-[14px] font-bold leading-[1.45] text-heading">
+                      Энергия ветра — дополнительный источник электричества
+                    </p>
+                  </div>
                 </div>
-                <div data-animate="right" class="solution__media overflow-hidden rounded-2xl shadow-[0_10px_36px_rgba(16,24,40,0.14)]">
-                  <img
-                    src="images/solution-green.jpg"
-                    alt="Ветрогенераторы на зелёном газоне у дома"
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    class="solution__image aspect-[4/3] w-full object-cover"
-                  />
+                <div data-animate="right" class="solution">
+                  <p class="solution__variant text-[15px] font-medium text-heading">Вариант 1</p>
+                  <h3 class="solution__title mt-3 text-[34px] font-bold tracking-tight text-heading sm:text-[44px]">Ветрогенераторы</h3>
+                  <p class="solution__subtitle mt-3 text-[19px] font-bold text-heading sm:text-[20px]">Оборудование для выработки энергии ветра</p>
+                  <p class="solution__text mt-5 text-[15px] leading-[1.7] text-ink">
+                    Используйте силу ветра для получения собственной электроэнергии. Подберём ветрогенератор с учётом особенностей местности, скорости ветра и потребностей вашего объекта. Оборудование может использоваться как самостоятельный источник энергии или в составе комбинированной солнечно-ветровой системы.
+                  </p>
+                  <p class="solution__list-title mt-6 text-[16px] font-bold text-heading">Что входит в решение:</p>
+                  <ul class="solution__list solution__list--dot mt-3 space-y-2.5 text-[15px] text-ink">
+                    <li class="solution__item flex items-start gap-3">Ветрогенераторы различной мощности.</li>
+                    <li class="solution__item flex items-start gap-3">Подбор оборудования с учётом ветровых условий.</li>
+                    <li class="solution__item flex items-start gap-3">Контроллеры заряда и управления.</li>
+                    <li class="solution__item flex items-start gap-3">Инверторы и необходимое электрооборудование.</li>
+                    <li class="solution__item flex items-start gap-3">Крепёжные конструкции и мачты.</li>
+                    <li class="solution__item flex items-start gap-3">Возможность интеграции с солнечными панелями и аккумуляторами.</li>
+                  </ul>
+                  <button
+                    type="button"
+                    data-project-open
+                    class="solution__button mt-8 inline-flex items-center gap-2.5 rounded-full bg-orange-500 px-7 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M2 9h13M10.5 4.5 15 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Оставить заявку
+                  </button>
                 </div>
               </div>
 
