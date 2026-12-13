@@ -61,6 +61,15 @@
   color: #000;
 }
 
+.contacts__subtitle {
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: clamp(15px, 2.6042vw, 20px);
+  line-height: 122%;
+  text-align: center;
+  color: #ffffff;
+}
+
 .solution__variant {
   font-family: var(--font-family);
   font-weight: 600;
