@@ -1105,55 +1105,50 @@
                 </div>
               </div>
 
-              <div class="solutions__row mt-20 grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
-                <div data-animate="right" class="solution__media solution__media--reverse overflow-hidden rounded-2xl shadow-[0_10px_36px_rgba(16,24,40,0.14)] lg:order-2">
-                  <img
-                    src="images/solution-hybrid.jpg"
-                    alt="Схема гибридной системы энергоснабжения с накопителем"
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    class="solution__image aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <div data-animate="left" class="solution lg:order-1">
-                  <p class="solution__number text-sm font-bold uppercase tracking-[0.2em] text-orange-500">04</p>
-                  <h3 class="solution__title mt-4 text-2xl font-bold tracking-tight text-heading lg:text-[28px]">
-                    Гибридная система с накопителями
-                  </h3>
-                  <p class="solution__text mt-5 max-w-[520px] text-base leading-[1.7] text-muted">
-                    Солнце, ветер и аккумуляторы в одной системе: энергия доступна круглосуточно, а объект
-                    не зависит от отключений сети.
+              <div class="solutions__row mt-20 grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
+                <div data-animate="left" class="solution">
+                  <p class="solution__variant">Вариант 4</p>
+                  <h3 class="solution__title mt-3">Автономная система</h3>
+                  <p class="solution__subtitle mt-3">Комплект оборудования для автономного электроснабжения</p>
+                  <p class="solution__text mt-5">
+                    Обеспечьте объект электроэнергией независимо от центральной сети. Автономная система накапливает энергию солнца и ветра в аккумуляторах и отдаёт её приборам круглосуточно, а инвертор и система управления распределяют нагрузку. Решение подходит для объектов без доступа к сетям и как резерв на случай отключений.
                   </p>
-                  <ul class="solution__list mt-7 space-y-3.5 text-[15px] font-medium text-heading">
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Энергия доступна круглосуточно
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Защита от отключений электросети
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Умное распределение нагрузки
-                    </li>
+                  <p class="solution__list-title mt-6">Что входит в решение:</p>
+                  <ul class="solution__list solution__list--dot mt-3">
+                    <li class="solution__item">Аккумуляторные батареи и накопители энергии.</li>
+                    <li class="solution__item">Инверторы и системы управления.</li>
+                    <li class="solution__item">Солнечные панели и/или ветрогенераторы.</li>
+                    <li class="solution__item">Контроллеры заряда и защиты.</li>
+                    <li class="solution__item">Шкафы, клеммы и кабельная продукция.</li>
                   </ul>
-                  <a
-                    href="#contacts"
-                    class="solution__button mt-9 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                  <button
+                    type="button"
+                    data-project-open
+                    class="solution__button mt-8 inline-flex items-center gap-2.5 rounded-full bg-orange-500 px-7 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
                   >
-                    Обсудить проект
-                  </a>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M2 9h13M10.5 4.5 15 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Оставить заявку
+                  </button>
+                </div>
+                <div data-animate="right" class="solution__media relative">
+                  <div class="solution__image-frame overflow-hidden rounded-[24px] border border-black">
+                    <img
+                      src="images/автономная система.png"
+                      alt="Оборудование автономной системы: инвертор и аккумуляторы"
+                      width="489"
+                      height="676"
+                      loading="lazy"
+                      class="solution__image aspect-[489/676] w-full object-cover"
+                    />
+                  </div>
+                  <div class="solution__badge solution__badge--right absolute right-5 -top-10 w-[216px] rounded-2xl bg-white/70 p-5 shadow-[0_10px_36px_rgba(16,24,40,0.14)] lg:-right-6 lg:top-[64px]">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="solution__badge-icon text-accent-500">
+                      <path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <p class="solution__badge-text mt-3">Ваша электростанция — независимо от центральной сети</p>
+                  </div>
                 </div>
               </div>
 
