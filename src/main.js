@@ -163,7 +163,7 @@ const iconClose = burger.querySelector('[data-icon-close]');
 let scrollLockCount = 0;
 
 const scrollbarTargets = () => {
-  const targets = [siteHeader, callbackModal, serviceModal];
+  const targets = [siteHeader, callbackModal, serviceModal, projectModal];
   targets.push(smoother ? document.querySelector('#smooth-wrapper') : document.documentElement);
   return targets.filter(Boolean);
 };

@@ -170,6 +170,23 @@
   transform: translateY(0) scale(1);
 }
 
+[data-project-modal] {
+  visibility: hidden;
+}
+
+[data-project-modal][data-open] {
+  visibility: visible;
+  opacity: 1;
+}
+
+[data-project-panel] {
+  transform: translateY(14px) scale(0.97);
+}
+
+[data-project-modal][data-open] [data-project-panel] {
+  transform: translateY(0) scale(1);
+}
+
 [data-service-modal] {
   visibility: hidden;
   opacity: 0;
@@ -218,6 +235,8 @@
   [data-header],
   [data-callback-modal],
   [data-callback-panel],
+  [data-project-modal],
+  [data-project-panel],
   [data-service-modal],
   [data-service-panel],
   .service-card__more-arrow {
