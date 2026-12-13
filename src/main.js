@@ -243,7 +243,8 @@ callbackModal.querySelector('[data-callback-backdrop]').addEventListener('click'
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
-    if (serviceModal && serviceModal.hasAttribute('data-open')) closeService();
+    if (projectModal && projectModal.hasAttribute('data-open')) closeProjectModal();
+    else if (serviceModal && serviceModal.hasAttribute('data-open')) closeService();
     else if (callbackModal.hasAttribute('data-open')) closeCallback();
   }
 });
@@ -268,11 +269,13 @@ callbackForm.addEventListener('submit', (event) => {
 
 const serviceModal = document.querySelector('[data-service-modal]');
 let activeServiceView = null;
+let activeServiceKey = null;
 let lastServiceTrigger = null;
 
 const openService = (key, trigger) => {
   const view = serviceModal.querySelector(`[data-service-view="${key}"]`);
   if (!view) return;
+  activeServiceKey = key;
   lastServiceTrigger = trigger || null;
   lastFocused = document.activeElement;
   if (activeServiceView) {
@@ -310,12 +313,60 @@ document.querySelectorAll('[data-service-open]').forEach((btn) => {
 serviceModal.querySelector('[data-service-close]').addEventListener('click', closeService);
 serviceModal.querySelector('[data-service-backdrop]').addEventListener('click', closeService);
 
+const projectModal = document.querySelector('[data-project-modal]');
+const projectForm = document.querySelector('[data-project-form]');
+const projectSuccess = document.querySelector('[data-project-success]');
+
+const openProjectModal = (serviceKey) => {
+  activeServiceKey = serviceKey || activeServiceKey;
+  lastFocused = document.activeElement;
+  setMenu(false);
+  projectModal.toggleAttribute('data-open', true);
+  projectModal.setAttribute('aria-hidden', 'false');
+  applyScrollbarLock(true);
+  if (smoother) smoother.paused(true);
+  window.setTimeout(() => projectForm.querySelector('input')?.focus(), 320);
+};
+
+const closeProjectModal = () => {
+  projectModal.removeAttribute('data-open');
+  projectModal.setAttribute('aria-hidden', 'true');
+  if (!menu.hasAttribute('data-open')) {
+    applyScrollbarLock(false);
+    if (smoother) smoother.paused(false);
+  }
+  if (lastFocused) lastFocused.focus();
+};
+
 serviceModal.querySelectorAll('[data-service-cta]').forEach((cta) => {
   cta.addEventListener('click', () => {
     closeService();
-    window.setTimeout(() => openCallback(), 150);
-    lastServiceTrigger = null;
+    window.setTimeout(() => openProjectModal(activeServiceKey), 150);
   });
+});
+
+projectModal.querySelector('[data-project-close]').addEventListener('click', closeProjectModal);
+projectModal.querySelector('[data-project-backdrop]').addEventListener('click', closeProjectModal);
+
+projectForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const required = [...projectForm.querySelectorAll('[required]')];
+  const invalid = required.filter((field) => {
+    if (field.type === 'checkbox') return !field.checked;
+    return !field.value.trim();
+  });
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+  projectForm.reset();
+  projectForm.querySelectorAll('input, textarea, button').forEach((el) => (el.disabled = true));
+  projectSuccess.classList.remove('hidden');
+  window.setTimeout(() => {
+    projectForm.querySelectorAll('input, textarea, button').forEach((el) => (el.disabled = false));
+    projectSuccess.classList.add('hidden');
+    closeProjectModal();
+  }, 3000);
 });
 
 let lastKnownScrollY = window.scrollY;

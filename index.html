@@ -181,9 +181,18 @@
               class="modal__input modal__input--tel mt-2 h-12 w-full rounded-lg border border-slate-300 px-4 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-500"
             />
           </label>
+          <label class="modal__consent mt-4 flex items-start gap-3 text-xs leading-[1.5] text-muted">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              class="modal__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
+            />
+            <span class="modal__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+          </label>
           <button
             type="submit"
-            class="modal__submit mt-6 w-full cursor-pointer rounded-full bg-brand-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-brand-800/30 transition hover:bg-brand-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            class="modal__submit mt-5 w-full cursor-pointer rounded-full bg-brand-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-brand-800/30 transition hover:bg-brand-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
           >
             Перезвоните мне
           </button>
@@ -413,6 +422,87 @@
             Обсудить проект
           </button>
         </section>
+      </div>
+    </div>
+
+    <div
+      id="project-modal"
+      data-project-modal
+      class="modal fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible transition duration-300"
+      aria-hidden="true"
+    >
+      <div class="modal__backdrop absolute inset-0 bg-night/70" data-project-backdrop></div>
+      <div
+        data-project-panel
+        class="modal__panel relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl transition duration-300 sm:p-8"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-title"
+      >
+        <button
+          type="button"
+          data-project-close
+          aria-label="Закрыть окно"
+          class="modal__close-btn absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-mint-soft hover:text-ink"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <p class="modal__eyebrow text-xs font-semibold uppercase tracking-[0.25em] text-accent-500">Проект</p>
+        <h2 id="project-title" class="modal__title mt-3 text-2xl font-bold tracking-tight text-heading">Обсудить проект</h2>
+        <p class="modal__text mt-2 text-sm leading-relaxed text-muted">Расскажите о задаче — подготовим расчёт и вернёмся с предложением.</p>
+        <form data-project-form novalidate class="modal__form mt-6">
+          <label class="modal__label block">
+            <span class="modal__label-text text-sm font-semibold text-heading">Имя</span>
+            <input
+              type="text"
+              name="name"
+              required
+              autocomplete="name"
+              placeholder="Как к вам обращаться"
+              class="modal__input mt-2 h-12 w-full rounded-lg border border-slate-300 px-4 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-accent-500"
+            />
+          </label>
+          <label class="modal__label modal__label--phone mt-4 block">
+            <span class="modal__label-text text-sm font-semibold text-heading">Телефон</span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              autocomplete="tel"
+              placeholder="+7 ___ ___-__-__"
+              class="modal__input modal__input--tel mt-2 h-12 w-full rounded-lg border border-slate-300 px-4 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-accent-500"
+            />
+          </label>
+          <label class="modal__label modal__label--message mt-4 block">
+            <span class="modal__label-text text-sm font-semibold text-heading">Сообщение</span>
+            <textarea
+              name="message"
+              rows="3"
+              placeholder="Опишите задачу: объект, энергопотребление, пожелания"
+              class="modal__textarea mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-slate-400 focus:border-accent-500"
+            ></textarea>
+          </label>
+          <label class="modal__consent mt-4 flex items-start gap-3 text-xs leading-[1.5] text-muted">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              class="modal__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
+            />
+            <span class="modal__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+          </label>
+          <button
+            type="submit"
+            class="modal__submit mt-5 w-full cursor-pointer rounded-full bg-accent-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-accent-600/30 transition hover:bg-accent-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+          >
+            Обсудить проект
+          </button>
+          <p data-project-success class="modal__success mt-4 hidden text-center text-sm font-medium text-accent-600">
+            Заявка отправлена — вернёмся с расчётом в рабочее время.
+          </p>
+        </form>
       </div>
     </div>
 
@@ -1200,9 +1290,18 @@
                     ></textarea>
                   </label>
                 </div>
+                <label class="contact-form__consent mt-4 flex items-start gap-3 text-xs leading-[1.5] text-muted">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    required
+                    class="contact-form__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
+                  />
+                  <span class="contact-form__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+                </label>
                 <button
                   type="submit"
-                  class="contact-form__submit mt-6 w-full cursor-pointer rounded-full bg-orange-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                  class="contact-form__submit mt-5 w-full cursor-pointer rounded-full bg-orange-500 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
                 >
                   Отправить заявку
                 </button>
