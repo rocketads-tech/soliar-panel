@@ -74,7 +74,11 @@ if (contactForm) {
     const invalid = required.filter((field) => !field.value.trim());
 
     if (invalid.length) {
-      invalid[0].focus();
+      if (invalid[0].hasAttribute('data-select-value')) {
+        contactForm.querySelector('[data-select-trigger]')?.focus();
+      } else {
+        invalid[0].focus();
+      }
       return;
     }
 
@@ -82,6 +86,12 @@ if (contactForm) {
     button.textContent = 'Заявка отправлена!';
     button.disabled = true;
     contactForm.reset();
+    const customSelect = contactForm.querySelector('[data-custom-select]');
+    if (customSelect) {
+      customSelect.querySelector('[data-select-label]').textContent = customSelect.dataset.placeholder;
+      customSelect.querySelectorAll('[role="option"]').forEach((el) => el.setAttribute('aria-selected', 'false'));
+      customSelect.querySelector('[data-select-trigger]').removeAttribute('data-filled');
+    }
     window.setTimeout(() => {
       button.textContent = originalText;
       button.disabled = !contactForm.querySelector('input[name="consent"]').checked;
@@ -387,6 +397,61 @@ document.querySelectorAll('form').forEach((form) => {
   };
   syncSubmitState();
   consent.addEventListener('change', syncSubmitState);
+});
+
+document.querySelectorAll('[data-custom-select]').forEach((select) => {
+  const trigger = select.querySelector('[data-select-trigger]');
+  const panel = select.querySelector('[data-select-panel]');
+  const label = select.querySelector('[data-select-label]');
+  const hidden = select.querySelector('[data-select-value]');
+  const placeholder = label.textContent;
+
+  const setOpen = (open) => {
+    panel.toggleAttribute('data-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.toggleAttribute('data-open', open);
+  };
+
+  trigger.addEventListener('click', () => setOpen(!panel.hasAttribute('data-open')));
+
+  panel.querySelectorAll('[role="option"]').forEach((option) => {
+    option.addEventListener('click', () => {
+      panel.querySelectorAll('[role="option"]').forEach((el) => el.setAttribute('aria-selected', 'false'));
+      option.setAttribute('aria-selected', 'true');
+      label.textContent = option.textContent;
+      hidden.value = option.getAttribute('data-select-option');
+      trigger.setAttribute('data-filled', '');
+      setOpen(false);
+      trigger.focus();
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!select.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && panel.hasAttribute('data-open')) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+
+  select.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' && panel.hasAttribute('data-open')) {
+      const options = [...panel.querySelectorAll('[role="option"]')];
+      const active = options.indexOf(document.activeElement);
+      if (event.shiftKey && active <= 0) {
+        event.preventDefault();
+        options[options.length - 1].focus();
+      } else if (!event.shiftKey && active === options.length - 1) {
+        event.preventDefault();
+        options[0].focus();
+      }
+    }
+  });
+
+  select.dataset.placeholder = placeholder;
 });
 
 const onHeaderScroll = () => {

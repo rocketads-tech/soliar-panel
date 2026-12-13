@@ -70,6 +70,62 @@
   color: #ffffff;
 }
 
+.contact-form__select-panel {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.25s;
+}
+
+.contact-form__select-panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s;
+}
+
+.contact-form__select-trigger[data-open] svg[data-select-chevron] {
+  transform: rotate(180deg);
+}
+
+.contact-form__select-trigger[data-filled] [data-select-label] {
+  color: var(--color-ink);
+}
+
+.contact-form__select-panel [role="option"] {
+  padding: 10px 18px;
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-form__select-panel [role="option"]:hover {
+  background-color: var(--color-mint-soft);
+  color: var(--color-brand-700);
+}
+
+.contact-form__select-panel [role="option"][aria-selected="true"] {
+  color: var(--color-brand-600);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__select-panel,
+  .contact-form__select-trigger svg[data-select-chevron] {
+    transition: none;
+  }
+}
+
 .solution__variant {
   font-family: var(--font-family);
   font-weight: 600;
