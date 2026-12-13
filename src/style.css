@@ -78,6 +78,27 @@
     opacity 0.25s ease,
     transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
     visibility 0s linear 0.25s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-500) transparent;
+}
+
+.contact-form__select-panel::-webkit-scrollbar {
+  width: 3px;
+}
+
+.contact-form__select-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.contact-form__select-panel::-webkit-scrollbar-thumb {
+  background-color: var(--color-brand-500);
+  border-radius: 3px;
+}
+
+@supports (-moz-appearance: none) {
+  .contact-form__select-panel {
+    scrollbar-width: 3px;
+  }
 }
 
 .contact-form__select-panel[data-open] {
