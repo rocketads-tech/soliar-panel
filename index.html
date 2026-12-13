@@ -1058,55 +1058,50 @@
                 </div>
               </div>
 
-              <div class="solutions__row mt-20 grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
-                <div data-animate="left" class="solution">
-                  <p class="solution__number text-sm font-bold uppercase tracking-[0.2em] text-orange-500">03</p>
-                  <h3 class="solution__title mt-4 text-2xl font-bold tracking-tight text-heading lg:text-[28px]">
-                    Энергия для бизнеса
-                  </h3>
-                  <p class="solution__text mt-5 max-w-[520px] text-base leading-[1.7] text-muted">
-                    Солнечные и ветровые станции для складов, ферм, производств и торговых объектов.
-                    Считаем экономику проекта и помогаем снизить операционные расходы.
-                  </p>
-                  <ul class="solution__list mt-7 space-y-3.5 text-[15px] font-medium text-heading">
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Для складов, ферм и производств
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Только проверенное оборудование
-                    </li>
-                    <li class="solution__item flex items-center gap-3">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="solution__item-icon shrink-0 text-brand-500">
-                        <circle cx="10" cy="10" r="10" fill="currentColor" opacity=".14" />
-                        <path d="m6 10.2 2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      Гарантия до 25 лет
-                    </li>
-                  </ul>
-                  <a
-                    href="#contacts"
-                    class="solution__button mt-9 inline-flex items-center rounded-full bg-orange-500 px-7 py-3 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
-                  >
-                    Обсудить проект
-                  </a>
+              <div class="solutions__row mt-20 grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,460px)_minmax(0,1fr)] lg:gap-16">
+                <div data-animate="left" class="solution__media relative">
+                  <div class="solution__image-frame overflow-hidden rounded-[24px] border border-black">
+                    <img
+                      src="images/солнечная система.png"
+                      alt="Солнечная система на объекте: панели и оборудование"
+                      width="489"
+                      height="676"
+                      loading="lazy"
+                      class="solution__image aspect-[489/676] w-full object-cover"
+                    />
+                  </div>
+                  <div class="solution__badge absolute left-5 -top-10 w-[216px] rounded-2xl bg-white/70 p-5 shadow-[0_10px_36px_rgba(16,24,40,0.14)] lg:-left-6 lg:top-[64px]">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="solution__badge-icon text-accent-500">
+                      <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="currentColor" />
+                    </svg>
+                    <p class="solution__badge-text mt-3">Используйте солнечную энергию каждый день</p>
+                  </div>
                 </div>
-                <div data-animate="right" class="solution__media overflow-hidden rounded-2xl shadow-[0_10px_36px_rgba(16,24,40,0.14)]">
-                  <img
-                    src="images/solution-commercial.jpg"
-                    alt="Коммерческий объект с солнечной электростанцией"
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    class="solution__image aspect-[4/3] w-full object-cover"
-                  />
+                <div data-animate="right" class="solution">
+                  <p class="solution__variant">Вариант 3</p>
+                  <h3 class="solution__title mt-3">Солнечная система</h3>
+                  <p class="solution__subtitle mt-3">Комплект оборудования для выработки солнечной энергии</p>
+                  <p class="solution__text mt-5">
+                    Получайте собственную электроэнергию каждый солнечный день. Солнечная система преобразует свет в электричество и распределяет его по объекту, а инвертор следит за качеством питания. Система работает как самостоятельный источник энергии или в составе комбинированного решения с ветрогенератором и накопителями.
+                  </p>
+                  <p class="solution__list-title mt-6">Что входит в решение:</p>
+                  <ul class="solution__list solution__list--dot mt-3">
+                    <li class="solution__item">Солнечные панели и фотомодули.</li>
+                    <li class="solution__item">Инверторы и системы управления.</li>
+                    <li class="solution__item">Контроллеры заряда и защиты.</li>
+                    <li class="solution__item">Крепёжные конструкции и кабельная продукция.</li>
+                    <li class="solution__item">Возможность интеграции с ветрогенераторами и аккумуляторами.</li>
+                  </ul>
+                  <button
+                    type="button"
+                    data-project-open
+                    class="solution__button mt-8 inline-flex items-center gap-2.5 rounded-full bg-orange-500 px-7 py-3.5 text-[15px] font-semibold text-white shadow-pill shadow-orange-600/30 transition hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M2 9h13M10.5 4.5 15 9l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Оставить заявку
+                  </button>
                 </div>
               </div>
 
