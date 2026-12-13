@@ -84,7 +84,7 @@ if (contactForm) {
     contactForm.reset();
     window.setTimeout(() => {
       button.textContent = originalText;
-      button.disabled = false;
+      button.disabled = !contactForm.querySelector('input[name="consent"]').checked;
     }, 3000);
   });
 }
@@ -262,6 +262,7 @@ callbackForm.addEventListener('submit', (event) => {
   callbackSuccess.classList.remove('hidden');
   window.setTimeout(() => {
     callbackForm.querySelectorAll('input, button').forEach((el) => (el.disabled = false));
+    callbackForm.querySelector('button[type="submit"]').disabled = !callbackForm.querySelector('input[name="consent"]').checked;
     callbackSuccess.classList.add('hidden');
     closeCallback();
   }, 3000);
@@ -368,12 +369,25 @@ projectForm.addEventListener('submit', (event) => {
   projectSuccess.classList.remove('hidden');
   window.setTimeout(() => {
     projectForm.querySelectorAll('input, textarea, button').forEach((el) => (el.disabled = false));
+    projectForm.querySelector('button[type="submit"]').disabled = !projectForm.querySelector('input[name="consent"]').checked;
     projectSuccess.classList.add('hidden');
     closeProjectModal();
   }, 3000);
 });
 
 let lastKnownScrollY = window.scrollY;
+
+document.querySelectorAll('form').forEach((form) => {
+  const consent = form.querySelector('input[type="checkbox"][name="consent"]');
+  const submit = form.querySelector('button[type="submit"]');
+  if (!consent || !submit) return;
+
+  const syncSubmitState = () => {
+    submit.disabled = !consent.checked;
+  };
+  syncSubmitState();
+  consent.addEventListener('change', syncSubmitState);
+});
 
 const onHeaderScroll = () => {
   const y = window.scrollY;
