@@ -119,6 +119,10 @@
   backdrop-filter: blur(5px);
 }
 
+.solution__badge--right {
+  left: auto;
+}
+
 [data-hero-swiper] {
   touch-action: pan-y;
 }
