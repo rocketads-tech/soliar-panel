@@ -494,6 +494,21 @@ const onHeaderScroll = () => {
 
 window.addEventListener('scroll', onHeaderScroll, { passive: true });
 
+const cookieBanner = document.querySelector('[data-cookie-banner]');
+const COOKIE_KEY = 'cookie-consent';
+
+if (cookieBanner && !window.localStorage.getItem(COOKIE_KEY)) {
+  window.setTimeout(() => cookieBanner.setAttribute('data-shown', ''), 800);
+}
+
+const hideCookieBanner = (value) => {
+  window.localStorage.setItem(COOKIE_KEY, value);
+  cookieBanner.removeAttribute('data-shown');
+};
+
+cookieBanner?.querySelector('[data-cookie-accept]')?.addEventListener('click', () => hideCookieBanner('accepted'));
+cookieBanner?.querySelector('[data-cookie-decline]')?.addEventListener('click', () => hideCookieBanner('declined'));
+
 const navLinks = [...document.querySelectorAll('[data-nav-link]')];
 const spyTargets = [
   ...new Map(

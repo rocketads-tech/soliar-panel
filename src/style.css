@@ -167,6 +167,34 @@ button[type="submit"].contact-form__submit:not(:disabled):hover {
   cursor: pointer;
 }
 
+.cookie-banner {
+  transform: translateY(16px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s linear 0.35s;
+}
+
+.cookie-banner[data-shown] {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+    visibility 0s;
+}
+
+.cookie-banner__link {
+  color: var(--color-brand-600);
+}
+
+.cookie-banner__link:hover {
+  color: var(--color-brand-700);
+}
+
 .solution__variant {
   font-family: var(--font-family);
   font-weight: 600;

@@ -188,7 +188,7 @@
               required
               class="modal__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
             />
-            <span class="modal__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+            <span class="modal__consent-text">Соглашаюсь с <a href="./personal-data-consent.html" target="_blank" rel="noopener" class="underline transition hover:text-ink">условиями обработки персональных данных</a></span>
           </label>
           <button
             type="submit"
@@ -494,7 +494,7 @@
               required
               class="modal__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
             />
-            <span class="modal__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+            <span class="modal__consent-text">Соглашаюсь с <a href="./personal-data-consent.html" target="_blank" rel="noopener" class="underline transition hover:text-ink">условиями обработки персональных данных</a></span>
           </label>
           <button
             type="submit"
@@ -1291,7 +1291,7 @@
                     required
                     class="contact-form__consent-input mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-accent-500"
                   />
-                  <span class="contact-form__consent-text">Соглашаюсь с условиями обработки персональных данных</span>
+                  <span class="contact-form__consent-text">Соглашаюсь с <a href="./personal-data-consent.html" target="_blank" rel="noopener" class="underline transition hover:text-white">условиями обработки персональных данных</a></span>
                 </label>
                 <button
                   type="submit"
@@ -1346,10 +1346,21 @@
 
             <div class="footer__bottom mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <p class="footer__copyright text-sm text-white/50">© 2026 «Энергия рядом»</p>
-              <a href="#top" class="footer__policy-link text-sm text-white/50 transition hover:text-white">Политика конфиденциальности</a>
+              <a href="./privacy-policy.html" class="footer__policy-link text-sm text-white/50 transition hover:text-white">Политика конфиденциальности</a>
             </div>
           </div>
         </footer>
+      </div>
+    </div>
+
+    <div id="cookie-banner" data-cookie-banner class="cookie-banner fixed inset-x-4 bottom-4 z-50 mx-auto max-w-[720px] rounded-2xl bg-white p-5 shadow-2xl shadow-black/30 sm:p-6" role="dialog" aria-live="polite" aria-label="Уведомление об использовании cookie">
+      <p class="text-[15px] leading-[1.6] text-ink">
+        Мы используем файлы cookie и сервисы аналитики и рекламы Яндекса (Метрика, Директ, Бизнес) — для статистики посещаемости, корректной работы форм и показа рекламы. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее —
+        <a href="./privacy-policy.html" target="_blank" rel="noopener" class="cookie-banner__link font-semibold underline">в политике конфиденциальности</a>.
+      </p>
+      <div class="cookie-banner__actions mt-4 flex flex-col gap-3 sm:flex-row sm:justify-end">
+        <button type="button" data-cookie-decline class="rounded-[45px] border border-slate-300 px-6 py-2.5 text-[15px] font-semibold text-ink transition hover:bg-slate-100">Отклонить</button>
+        <button type="button" data-cookie-accept class="rounded-[45px] bg-brand-500 px-6 py-2.5 text-[15px] font-semibold text-white shadow-pill shadow-brand-800/30 transition hover:bg-brand-600">Принять</button>
       </div>
     </div>
   </body>
