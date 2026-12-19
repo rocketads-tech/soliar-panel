@@ -211,6 +211,19 @@ button[type="submit"].contact-form__submit:not(:disabled):hover {
 .solution__badge {
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
+  border: 1px outset #d9e8ff;
+}
+
+.solution__image-frame:hover + .solution__badge {
+  border: 1px inset #d9e8ff;
+}
+
+.solution__image {
+  transition: transform 0.5s ease-out;
+}
+
+.solution__image-frame:hover .solution__image {
+  transform: scale(1.1);
 }
 
 .solution__list-title {
