@@ -127,10 +127,11 @@ if (!prefersReducedMotion) {
 
   gsap.utils.toArray('[data-animate]').forEach((el) => {
     const kind = el.dataset.animate || 'up';
+    const isMobile = window.matchMedia('(max-width: 574px)').matches;
     const from = { opacity: 0 };
     if (kind === 'up') from.y = 80;
-    if (kind === 'left') from.x = 96;
-    if (kind === 'right') from.x = -96;
+    if (kind === 'left') from.x = isMobile ? 40 : 96;
+    if (kind === 'right') from.x = isMobile ? -40 : -96;
     if (kind === 'zoom') from.scale = 0.88;
 
     gsap.from(el, {

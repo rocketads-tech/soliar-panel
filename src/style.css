@@ -595,6 +595,11 @@ footer[id] {
   }
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 @media (max-width: 574px) {
   .hero__eyebrow {
     font-size: 0.85em;
