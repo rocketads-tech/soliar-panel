@@ -591,6 +591,16 @@ footer[id] {
   .solutions__row > .solution__media {
     order: 1;
   }
+
+  .solution__badge {
+    padding: 10px;
+    width: 150px;
+  }
+
+  .solution__badge-text {
+    font-size: clamp(12px, 1.8229vw, 14px);
+    margin-top: 4px;
+  }
 }
 
 @media (max-width: 349px) {
