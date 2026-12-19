@@ -302,6 +302,30 @@ button[type="submit"].contact-form__submit:not(:disabled):hover {
   color: #ffffff;
 }
 
+[data-header][data-scrolled] [data-logo-light] {
+  display: none;
+}
+
+[data-header][data-scrolled] [data-logo-dark] {
+  display: block;
+}
+
+[data-header][data-scrolled] .header__phone {
+  color: var(--color-ink);
+}
+
+[data-header][data-scrolled] .header__phone:hover {
+  color: var(--color-brand-600);
+}
+
+[data-header][data-scrolled] .header__burger {
+  color: var(--color-ink);
+}
+
+[data-header][data-scrolled] .header__burger:hover {
+  background-color: rgb(29 41 57 / 0.06);
+}
+
 [data-header][data-menu-open] {
   background-color: #ffffff;
   box-shadow: 0 1px 0 rgb(16 24 40 / 0.08);
