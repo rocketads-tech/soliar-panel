@@ -130,8 +130,13 @@ if (!prefersReducedMotion) {
     const isMobile = window.matchMedia('(max-width: 574px)').matches;
     const from = { opacity: 0 };
     if (kind === 'up') from.y = 80;
-    if (kind === 'left') from.x = isMobile ? 40 : 96;
-    if (kind === 'right') from.x = isMobile ? -40 : -96;
+    if (kind === 'left' || kind === 'right') {
+      if (isMobile) {
+        from.y = 80;
+      } else {
+        from.x = kind === 'left' ? 96 : -96;
+      }
+    }
     if (kind === 'zoom') from.scale = 0.88;
 
     gsap.from(el, {
@@ -148,10 +153,12 @@ if (!prefersReducedMotion) {
 
   gsap.utils.toArray('[data-animate-group]').forEach((group) => {
     const stagger = parseFloat(group.dataset.animateStagger || '0.15');
+    const isMobile = window.matchMedia('(max-width: 574px)').matches;
+    const from = isMobile ? { y: 80 } : {};
 
     gsap.from(group.children, {
+      ...from,
       opacity: 0,
-      y: 80,
       duration: 1,
       ease: 'power3.out',
       stagger,
