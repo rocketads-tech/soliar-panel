@@ -327,16 +327,34 @@ serviceModal.querySelector('[data-service-backdrop]').addEventListener('click', 
 const projectModal = document.querySelector('[data-project-modal]');
 const projectForm = document.querySelector('[data-project-form]');
 const projectSuccess = document.querySelector('[data-project-success]');
+const serviceTitleByKey = {
+  sales: 'Продажа оборудования',
+  design: 'Проектирование',
+  install: 'Установка и монтаж',
+  autonomous: 'Автономное электроснабжение',
+};
 
-const openProjectModal = (serviceKey) => {
+const openProjectModal = (serviceKey, variantName) => {
   activeServiceKey = serviceKey || activeServiceKey;
+  const requestTypeInput = projectForm.querySelector('[data-request-type]');
+  const variantHint = projectModal.querySelector('[data-variant-hint]');
+  const type = variantName
+    ? `Заявка на ${variantName}`
+    : activeServiceKey
+      ? `Заявка на ${serviceTitleByKey[activeServiceKey] || activeServiceKey}`
+      : 'Заявка на подбор решения';
+  if (requestTypeInput) requestTypeInput.value = type;
+  if (variantHint) {
+    variantHint.textContent = type;
+    variantHint.removeAttribute('data-hidden');
+  }
   lastFocused = document.activeElement;
   setMenu(false);
   projectModal.toggleAttribute('data-open', true);
   projectModal.setAttribute('aria-hidden', 'false');
   applyScrollbarLock(true);
   if (smoother) smoother.paused(true);
-  window.setTimeout(() => projectForm.querySelector('input')?.focus(), 320);
+  window.setTimeout(() => projectForm.querySelector('input[type="text"]')?.focus(), 320);
 };
 
 const closeProjectModal = () => {
@@ -360,7 +378,7 @@ projectModal.querySelector('[data-project-close]').addEventListener('click', clo
 projectModal.querySelector('[data-project-backdrop]').addEventListener('click', closeProjectModal);
 
 document.querySelectorAll('[data-project-open]').forEach((btn) => {
-  btn.addEventListener('click', () => openProjectModal());
+  btn.addEventListener('click', () => openProjectModal(null, btn.getAttribute('data-project-open')));
 });
 
 projectForm.addEventListener('submit', (event) => {
@@ -380,6 +398,8 @@ projectForm.addEventListener('submit', (event) => {
   window.setTimeout(() => {
     projectForm.querySelectorAll('input, textarea, button').forEach((el) => (el.disabled = false));
     projectForm.querySelector('button[type="submit"]').disabled = !projectForm.querySelector('input[name="consent"]').checked;
+    const variantHint = projectModal.querySelector('[data-variant-hint]');
+    if (variantHint) variantHint.setAttribute('data-hidden', '');
     projectSuccess.classList.add('hidden');
     closeProjectModal();
   }, 3000);
