@@ -583,6 +583,14 @@ footer[id] {
   .footer__columns {
     column-gap: 2em;
   }
+
+  .solutions__row > .solution {
+    order: 2;
+  }
+
+  .solutions__row > .solution__media {
+    order: 1;
+  }
 }
 
 @media (max-width: 349px) {
