@@ -214,10 +214,6 @@ button[type="submit"].contact-form__submit:not(:disabled):hover {
   border: 1px outset #d9e8ff;
 }
 
-.solution__image-frame:hover + .solution__badge {
-  border: 1px inset #d9e8ff;
-}
-
 .solution__image {
   transition: transform 0.5s ease-out;
 }
